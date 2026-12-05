@@ -1,0 +1,48 @@
+{
+  "uid": "music-recommendations",
+  "title": "Запросы рекомендаций",
+  "schemaVersion": 40,
+  "timezone": "Europe/Moscow",
+  "time": {
+    "from": "now-7d/d",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Запросы по дням",
+      "type": "timeseries",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "music-postgres"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "music-postgres"
+          },
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "SELECT day::timestamp AT TIME ZONE 'Europe/Moscow' AS time, sum(requests)::bigint AS \"Запросы\"\nFROM daily_profile_metrics\nWHERE day BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date\n              AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date\nGROUP BY day ORDER BY day"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 65
+          }
+        },
+        "overrides": []
+      }
+    }
+  ]
+}

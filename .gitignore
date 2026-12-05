@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.localdeps/
+.env
+artifacts/
+tmp/
